@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journal | URBAN THREADS Blog</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* Blog Page Specific Styling */
+.blog-header {
+    padding: 150px 5% 60px;
+    text-align: center;
+    background: #fff;
+}
+
+.blog-header span {
+    letter-spacing: 5px;
+    font-size: 0.75rem;
+    color: #c5a059;
+    font-weight: 600;
+}
+
+.blog-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin: 15px 0;
+}
+
+/* Featured Post Styling */
+.featured-post {
+    display: flex;
+    margin: 0 8% 100px;
+    background: #f9f9f9;
+    align-items: center;
+}
+
+.featured-img {
+    flex: 1.2;
+    height: 550px;
+    background: url('https://images.unsplash.com') center/cover;
+}
+
+.featured-content {
+    flex: 1;
+    padding: 60px;
+}
+
+.featured-content .category { color: #999; font-size: 0.8rem; letter-spacing: 2px; }
+.featured-content h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 20px 0; }
+.featured-content p { color: #666; line-height: 1.8; margin-bottom: 30px; }
+
+.read-more {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+    border-bottom: 2px solid #c5a059;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+/* Blog Grid Styling */
+.blog-grid-section { padding: 0 8% 100px; }
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.blog-thumb {
+    height: 300px;
+    margin-bottom: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.5s ease;
+}
+
+.thumb-1 { background-image: url('https://images.unsplash.com'); }
+.thumb-2 { background-image: url('https://images.unsplash.com'); }
+.thumb-3 { background-image: url('https://images.unsplash.com'); }
+
+.blog-card:hover .blog-thumb { transform: translateY(-10px); }
+
+.blog-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin: 10px 0; }
+.blog-info .date { font-size: 0.7rem; color: #999; }
+.blog-info p { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+.blog-info a { text-decoration: none; color: #c5a059; font-weight: 600; font-size: 0.8rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .featured-post { flex-direction: column; }
+    .blog-grid { grid-template-columns: 1fr; }
+}
+</style>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">URBAN<span>THREADS</span></a></div>
+        <ul class="nav-links">
+            <li><a href="new-arrivals.html">Shop</a></li>
+            <li><a href="blog.html" class="active">The Journal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="cart.html" class="cart-btn"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <header class="blog-header" data-aos="fade-up">
+        <span>INSIGHTS & INSPIRATION</span>
+        <h1>The Urban Journal</h1>
+        <p>Fashion, lifestyle, aur modern minimalism ki kahaniyan.</p>
+    </header>
+
+    <!-- Featured Post -->
+    <section class="featured-post" data-aos="zoom-in">
+        <div class="featured-img"></div>
+        <div class="featured-content">
+            <span class="category">EDITORIAL</span>
+            <h2>The Art of Minimalist Dressing: <br>Less is More</h2>
+            <p>Kaise simple aur neutral colors aapki personality ko ek naya mod de sakte hain. Is season ke top trends aur styling tips...</p>
+            <a href="#" class="read-more">Read Full Story</a>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="blog-grid-section">
+        <div class="blog-grid">
+            <!-- Article 1 -->
+            <article class="blog-card" data-aos="fade-up">
+                <div class="blog-thumb thumb-1"></div>
+                <div class="blog-info">
+                    <span class="date">MARCH 15, 2026</span>
+                    <h3>5 Essentials Every Modern Wardrobe Needs</h3>
+                    <p>In basic pieces ke bina aapka closet adhura hai. Janiye kyun...</p>
+                    <a href="#">Read More</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-thumb thumb-2"></div>
+                <div class="blog-info">
+                    <span class="date">MARCH 10, 2026</span>
+                    <h3>Sustainable Fashion: Why Quality Over Quantity</h3>
+                    <p>Fast fashion ke daur mein slow fashion ki ahmiyat aur hamari pehal.</p>
+                    <a href="#">Read More</a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="blog-thumb thumb-3"></div>
+                <div class="blog-info">
+                    <span class="date">MARCH 05, 2026</span>
+                    <h3>Behind The Scenes: Crafting Our Silk Collection</h3>
+                    <p>Hamaare artisans kaise banate hain world-class silk evening gowns.</p>
+                    <a href="#">Read More</a>
+                </div>
+            </article>
+        </div>
+    </section>
+      <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Left: Links -->
+            <div class="footer-column links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="About us.html">About US</a></li>
+                    <li><a href="#">Search</a></li>
+                   
+            </div>
+
+            <!-- Middle: Contact Information (Left Aligned) -->
+            <div class="footer-column contact-info">
+                <h3>Contact Information</h3>
+                <div class="info-block">
+                    <p><strong>Email:</strong> <a href="mailto:soap@freereignfarm.com">soap@freereignfarm.com</a></p>
+                </div>
+                
+                <div class="location-grid">
+                    <div class="info-block">
+                        <h4>West Coast</h4>
+                        <p>Phone: (903) 681-8922</p>
+                        <p>314 Faulk St, Suite D<br>Athens, TX 75751</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>East Coast</h4>
+                        <p>Phone: (903) 681-8805</p>
+                        <p>210 E Rutherford St<br>Landrum, SC 29356</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Newsletter -->
+            <div class="footer-column newsletter">
+                <h3>Stay Connected</h3>
+                <p>Sign up for exclusive offers and news.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn-footer">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 URBAN THREADS | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Footer same as previous... -->
+
+    <script src="https://unpkg.com"></script>
+    <script>AOS.init({ once: true });</script>
+</body>
+</html>

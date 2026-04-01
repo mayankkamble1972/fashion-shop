@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Bag | URBAN THREADS</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+</head>
+<style>
+/* Cart Page Styling */
+.navbar {
+    display: flex; justify-content: space-between; padding: 25px 5%;
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+    background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+}
+.cart-container {
+    padding: 120px 8% 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.cart-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+}
+
+/* Items Section */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.item-img {
+    width: 120px;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    margin-right: 25px;
+}
+
+.item-details h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.item-details p {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    width: fit-content;
+}
+
+.quantity-controls button {
+    padding: 5px 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.quantity-controls span {
+    padding: 0 15px;
+    font-size: 0.9rem;
+}
+
+.item-price {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    position: absolute;
+    top: 25px;
+    right: 0;
+    cursor: pointer;
+    color: #999;
+}
+
+/* Summary Section */
+.cart-summary {
+    background: #f9f9f9;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+
+.cart-summary h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.total {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 18px;
+    background: #000;
+    color: #fff;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-top: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover { background: #c5a059; }
+
+.payment-methods {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #777;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .cart-wrapper { grid-template-columns: 1fr; }
+}
+</style>
+</html>
+<body>
+
+    <!-- Simple Navbar for Checkout -->
+  
+    <section class="cart-container">
+        <h1 class="cart-title">Your Shopping Bag (2)</h1>
+
+        <div class="cart-wrapper">
+            <!-- Left Side: Cart Items -->
+            <div class="cart-items">
+                <!-- Item 1 -->
+                <div class="cart-item">
+                    <div class="item-img img-1"></div>
+                    <div class="item-details">
+                        <h3>Classic Trench</h3>
+                        <p>Size: Medium | Color: Beige</p>
+                        <div class="quantity-controls">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+                    <div class="item-price">$299.00</div>
+                    <button class="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <div class="item-img img-3"></div>
+                    <div class="item-details">
+                        <h3>Urban Sneakers</h3>
+                        <p>Size: 42 | Color: White</p>
+                        <div class="quantity-controls">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+                    <div class="item-price">$120.00</div>
+                    <button class="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>$419.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$419.00</span>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

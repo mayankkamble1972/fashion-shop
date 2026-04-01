@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menswear | URBAN THREADS</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+    <style>
+        :root {
+            --primary: #c5a059;
+            --dark: #0f0f0f;
+            --light: #ffffff;
+            --grey: #f4f4f4;
+            --bg: #fdfbf7;
+            --transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            overflow-x: hidden;
+            padding-top: 80px; /* Navbar height */
+        }
+
+        /* --- Navbar (Glassmorphism) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 80px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-decoration: none; color: var(--dark); text-transform: uppercase; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-size: 13px; font-weight: 500; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+        .icon-link { color: var(--dark); text-decoration: none; position: relative; transition: 0.3s; }
+        .icon-link:hover { color: var(--primary); }
+        .cart-count { position: absolute; top: -10px; right: -10px; background: var(--dark); color: var(--light); font-size: 10px; width: 18px; height: 18px; display: flex; justify-content: center; align-items: center; border-radius: 50%; }
+
+        /* --- Hero Section --- */
+        .page-header {
+            height: 60vh;
+            width: 100%;
+            /* Image path ko naye generate kiye hue image se badal dein */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image_d8ff7228.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light);
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 { font-size: 3.5rem; letter-spacing: 10px; text-transform: uppercase; font-weight: 600; }
+
+        /* --- Main Layout --- */
+        .main-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 20px 80px;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar { flex: 0 0 240px; position: sticky; top: 100px; height: fit-content; }
+        .filter-group { margin-bottom: 35px; }
+        .filter-group h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .filter-group label { display: block; font-size: 14px; color: #666; margin-bottom: 10px; cursor: pointer; transition: 0.3s; }
+        .filter-group label:hover { color: var(--primary); }
+
+        /* --- Grid --- */
+        .product-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .img-wrapper { position: relative; height: 420px; background: var(--grey); overflow: hidden; border-radius: 4px; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .product-card:hover img { transform: scale(1.05); }
+
+        .quick-add {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--light); color: var(--dark); padding: 12px 25px; font-size: 11px;
+            font-weight: 600; text-transform: uppercase; border: none; opacity: 0; transition: var(--transition); cursor: pointer;
+        }
+        .product-card:hover .quick-add { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* --- Footer --- */
+        .main-footer { background: var(--dark); color: var(--light); padding: 80px 5% 40px; text-align: center; }
+        .footer-container { display: flex; justify-content: space-between; max-width: 1300px; margin: 0 auto; text-align: left; flex-wrap: wrap; gap: 40px; }
+        .footer-column h3 { color: var(--primary); margin-bottom: 25px; text-transform: uppercase; font-size: 14px; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 12px; }
+        .footer-column a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-column a:hover { color: var(--light); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .main-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; position: relative; top: 0; }
+            .page-header h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+        /* --- Mobile Responsiveness --- */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; /* Mobile par burger menu ki zarurat hogi */
+    }
+    .navbar {
+        padding: 15px 5%;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">URBAN<span>THREADS</span></a>
+        <ul class="nav-links">
+            <li><a href="new Arrivels.html">New Arrivals</a></li>
+            <li><a href="Menswear.html">Menswear</a></li>
+            <li><a href="women.html">Womenswear</a></li>
+            <li><a href="sale.html">Sale</a></li>
+        </ul>
+      
+    </nav>
+
+    <header class="page-header">
+        <h1>Men's Edit</h1>
+    </header>
+
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <label><input type="checkbox"> Outerwear</label>
+                <label><input type="checkbox"> Shirts & Polos</label>
+                <label><input type="checkbox"> Trousers</label>
+            </div>
+            <div class="filter-group">
+                <h4>Color</h4>
+                <label><input type="radio" name="color"> Onyx Black</label>
+                <label><input type="radio" name="color"> Sand Beige</label>
+            </div>
+            
+        </aside>
+
+        <main class="product-grid">
+            <!-- Product Card -->
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="classi.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Casual Wear</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <!--2-->
+              <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="blazer.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Structured Linen Blazer</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <!--3-->
+              <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="traditional.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Traditional Wear</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <!--4-->
+              <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="sport.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Sports Wear</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <!--5-->
+              <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="winter.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Winter Wear</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="img-wrapper">
+                    <img src="summer.jfif" alt="Blazer">
+                    <button class="quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <h3>Summer Wear</h3>
+                    <p>$350.00</p>
+                </div>
+            </div>
+            <!-- Baki items yahan add karein -->
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 14px;">Email: support@urbanthreads.com</p>
+                <p style="color: rgba(255,255,255,0.6); font-size: 14px;">Phone: (903) 681-8922</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

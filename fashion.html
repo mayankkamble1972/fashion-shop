@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN THREADS | Premium Fashion</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    
+    <!-- Font Awesome Icons (Shopping Bag ke liye) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Animation Library (AOS) -->
+    <link href="https://unpkg.com" rel="stylesheet">
+    
+    <!-- External CSS Link -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* SVG Icon ko sahi se align karne ke liye chhota sa CSS */
+        .search-btn svg {
+            vertical-align: middle;
+            color: #333;
+            transition: 0.3s;
+        }
+        .search-btn:hover svg {
+            color: #ff4757; /* Hover color */
+        }
+        .hero {
+       body {
+    margin: 0;
+    padding: 0;
+    background-image: url("FASHION STORE/image_4cb49091.png");
+    background-size: cover;      /* Poori screen ko cover karne ke liye */
+    background-position: center; /* Image ka beech ka hissa dikhane ke liye */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Image wahi rahey jab aap scroll karein */
+    min-height: 100vh;           /* Screen ki poori height cover karegi */
+    width: 100%;                 /* Poori chaudai */
+}
+
+        }
+
+        .cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #111; /* Ya jo bhi aapka dark color hai */
+    transition: var(--transition);
+}
+
+.cart-btn svg {
+    vertical-align: middle;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px; /* Badge ko thoda upar karne ke liye */
+    right: -10px; /* Badge ko thoda side mein karne ke liye */
+    background-color: var(--dark); /* Dark black background */
+    color: var(--light); /* White text */
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.cart-btn:hover {
+    color: var(--primary); /* Gold hover effect */
+}
+/* Slider ka main dabba */
+.slider-container {
+    width: 100%;
+    height: 350px; /* Slider ki height */
+    margin: auto;
+    overflow: hidden; /* Jo screen se bahar ho wo na dikhe */
+    background: #fff;
+    position: relative;
+}
+
+/* Images ki lambi patti (Track) */
+.slider-track {
+    display: flex;
+    width: calc(300px * 8); /* (Ek image ki width * total images) */
+    animation: scroll 20s linear infinite; /* 20 second mein pura round */
+}
+
+/* Jab mouse slider par ho toh ruk jaye (Optional) */
+.slider-track:hover {
+    animation-play-state: paused;
+}
+
+/* Har ek image ka style */
+.slide {
+    width: 300px; /* Har image ki fixed width */
+    height: 350px;
+    padding: 10px;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image stretche na ho */
+    border-radius: 8px;
+}
+
+/* Animation Logic: Left se Right move karne ke liye */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-300px * 4)); /* Adhi images ke baad reset */
+    }
+}
+
+/* Icons Container */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Icons ke beech ka space */
+}
+
+/* User Button Styling */
+.user-btn {
+    display: flex;
+    align-items: center;
+    color: var(--dark); /* #0f0f0f */
+    text-decoration: none;
+    transition: var(--transition); /* All 0.5s cubic-bezier... */
+}
+
+.user-btn svg {
+    vertical-align: middle;
+}
+
+/* Hover Effect: Icon gold ho jayega aur halka upar move karega */
+.user-btn:hover {
+    color: var(--primary); /* #c5a059 (Gold) */
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .nav-icons {
+        gap: 15px;
+    }
+    .user-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+    padding: 50px;
+}
+
+.faq-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Main Box */
+details {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+/* Question style */
+summary {
+    font-weight: bold;
+    font-size: 18px;
+    color: #007bff;
+    list-style: none; /* Default arrow hatane ke liye */
+    position: relative;
+    padding-left: 25px;
+}
+
+/* Plus icon (+) Question ke aage */
+summary::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+    transition: transform 0.3s;
+}
+
+/* Jab open ho toh arrow ghum jaye */
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Answer style */
+.answer {
+    padding: 10px 25px;
+    color: #555;
+    line-height: 1.6;
+    font-size: 16px;
+    animation: slideDown 0.4s ease;
+}
+
+/* Animation effect */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Container ko page ke beech mein laane ke liye (Bina body ko disturb kiye) */
+.feedback-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Main Feedback Card */
+.feedback-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    border: 1px solid #e1e8ef;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Sirf feedback card ke andar ki headings */
+.feedback-card h2 {
+    color: #2d3436;
+    margin-bottom: 10px;
+    font-size: 28px;
+    border: none; /* Agar pehle se koi border ho toh hatane ke liye */
+}
+
+/* Sirf feedback card ke andar ke paragraphs */
+.feedback-card p {
+    color: #636e72;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Input Fields - Sirf card ke andar wale */
+.feedback-card input, 
+.feedback-card select, 
+.feedback-card textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid #e1e8ef;
+    background: #ffffff;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* Focus effects */
+.feedback-card input:focus, 
+.feedback-card select:focus, 
+.feedback-card textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 10px rgba(0,123,255,0.1);
+    transform: translateY(-2px);
+}
+
+/* Rating Style */
+.feedback-card .rating {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #007bff;
+    font-size: 18px;
+}
+
+/* Submit Button - Sirf card ke andar wala */
+.feedback-card button {
+    width: 100%;
+    padding: 16px;
+    background: #007bff;
+    color: white !important; /* Force white color */
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,123,255,0.2);
+}
+
+.feedback-card button:hover {
+    background: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,123,255,0.3);
+}
+
+/* Placeholder Center */
+.feedback-card ::placeholder {
+    color: #b2bec3;
+    text-align: center;
+}
+
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar" data-aos="fade-down">
+    <div class="logo">URBAN<span>THREADS</span></div>
+    <ul class="nav-links">
+        <li><a href="new Arrivels.html">New Arrivals</a></li>
+        <li><a href="Menswear.html">Menswear</a></li>
+        <li><a href="women.html">Womenswear</a></li>
+        <li><a href="sale.html">Sale</a></li>
+        <li><a href="logo.html"></a></li>
+    </ul>
+    <div class="nav-icons">
+        <!-- Modern Search Icon with your SVG -->
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search...">
+            <a href="#" class="search-btn" title="Search">
+                <!-- Aapka SVG yahan insert kiya gaya hai -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0""")/>>
+                </svg>
+            </a>
+        </div>
+        
+        <!-- Shopping Bag Icon with Count -->
+     <!-- Shopping Cart with SVG Icon -->
+<a href="cart.html" title="Cart" class="cart-btn">
+    <!-- Aapka SVG Icon yahan hai -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2""")/>>
+    </svg>
+    <!-- Cart Count Badge -->
+    <span class="cart-count">0</span>
+</a>
+ 
+
+    <!-- NEW: User Profile Icon (Aapka SVG) -->
+    <a href="logo.html" title="Account" class="user-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z""")/>>
+        </svg>
+    </a>
+
+    <!-- Cart Icon (Pehle se hai) -->
+   
+</div>
+
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="zoom-out" data-aos-duration="1500">
+        <span class="tagline">LIMITED EDITION</span>
+        <h1>Style Without <br><em>Limits</em></h1>
+        <p>Curated essentials for the modern lifestyle.</p>
+        <div class="cta-group">
+            <a href="#" class="btn-primary">Shop Now</a>
+            <a href="#" class="btn-secondary">Explore Lookbook</a>
+        </div>
+    </div>
+</header>
+
+<!-- Featured Collection Section -->
+<section class="collection" id="new">
+    <h2 data-aos="fade-up">Featured Collection</h2>
+   
+            </div>
+      <div class="slider-container">
+    <div class="slider-track">
+        <!-- Original Images -->
+        <div class="slide"><img src="discount1.jpg" alt="Fashion 1"></div>
+        <div class="slide"><img src="discount2.jfif" alt="Fashion 2"></div>
+        <div class="slide"><img src="discount3.avif" alt="Fashion 3"></div>
+        <div class="slide"><img src="sale.jfif" alt="Fashion 4"></div>
+        
+        <!-- Same Images Repeat (For Seamless Loop) -->
+        <div class="slide"><img src="discount1.jpg"></div>
+        <div class="slide"><img src="discount2.jfif"></div>
+        <div class="slide"><img src="discount3.avif"></div>
+        <div class="slide"><img src="sale.jfif"></div>
+    </div>
+</div>
+
+   
+    </div>
+<div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <div class="img-wrapper">
+                    <img src="image_174577ca.png" alt="Satin Dress">
+                    
+                </div>
+                <div class="product-info">
+                    <h3> <a href="women.html" > Women Fashion</a></h3>
+                   
+                </div>
+            </div>
+  
+<div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <div class="img-wrapper">
+                    <img src="men fashion.avif" alt="Satin Dress">
+                    
+                </div>
+                <div class="product-info">
+               
+                        <h3> <a href="Menswear.html" > Men Fashion</a></h3>
+                   
+                </div>
+            </div>
+  
+</section>
+<div class="feedback-wrapper">
+  <div class="feedback-card">
+    <h2>Hume Batayein!</h2>
+    <p>Aapko hamari website kaisi lagi?</p>
+    
+    <form action="#">
+        <input type="text" placeholder="Aapka Naam" required>
+        <input type="email" placeholder="Email Address" required>
+        
+        <div class="rating">
+            <span>Rating:</span>
+            <select>
+                <option value="5">⭐⭐⭐⭐⭐ (Behetarin)</option>
+                <option value="4">⭐⭐⭐⭐ (Achha hai)</option>
+                <option value="3">⭐⭐⭐ (Theek-thaak)</option>
+                <option value="2">⭐⭐ (Thoda sudhaar chahiye)</option>
+                <option value="1">⭐ (Bekar)</option>
+            </select>
+        </div>
+
+        <textarea placeholder="Apna feedback yahan likhein..." rows="4"></textarea>
+        
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+</div>
+<div class="faq-container">
+    <h2>(FAQs)</h2>
+
+    <details>
+        <summary>Website ko interactive kaise banayein?</summary>
+        <div class="answer">
+            Aap transitions, hover effects, aur interactive forms ka use karke apni site ko behtar bana sakte hain.
+        </div>
+    </details>
+
+    <details>
+        <summary>Kya iske liye JavaScript chahiye?</summary>
+        <div class="answer">
+            Nahi, basic dropdown ke liye sirf HTML aur CSS kaafi hai, jaise hum yahan kar rahe hain.
+        </div>
+    </details>
+
+    <details>
+        <summary>Yeh mobile par kaisa dikhega?</summary>
+        <div class="answer">
+            Yeh design puri tarah responsive hai, yani mobile aur desktop dono par sahi chalega.
+        </div>
+    </details>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-column links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="#">Search</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h3>Contact Information</h3>
+            <div class="info-block">
+                <p><strong>Email:</strong> <a href="mailto:soap@freereignfarm.com">soap@freereignfarm.com</a></p>
+            </div>
+            
+            <div class="location-grid">
+                <div class="info-block">
+                    <h4>West Coast</h4>
+                    <p>Phone: (903) 681-8922</p>
+                    <p>314 Faulk St, Suite D<br>Athens, TX 75751</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>East Coast</h4>
+                    <p>Phone: (903) 681-8805</p>
+                    <p>210 E Rutherford St<br>Landrum, SC 29356</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-column newsletter">
+            <h3>Stay Connected</h3>
+            <p>Sign up for exclusive offers and news.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email">
+                <button class="btn-footer">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 URBAN THREADS | All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Page ko refresh hone se rokne ke liye
+
+    // Form ko hide (chhupane) ke liye
+    this.style.display = 'none';
+
+    // "Thank You" message create karne ke liye
+    const thankYouMessage = document.createElement('div');
+    thankYouMessage.innerHTML = `
+        <div style="padding: 40px; text-align: center; animation: fadeIn 0.5s ease;">
+            <h2 style="color: #2ecc71;">✅ Thank You!</h2>
+            <p style="color: #555; font-size: 18px;">Aapka feedback humein mil gaya hai. Hum jald hi is par dhyan denge.</p>
+            <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; cursor:pointer; background:#007bff; color:white; border:none; border-radius:8px;">Wapas Jayein</button>
+        </div>
+    `;
+
+    // Card ke andar message dikhane ke liye
+    document.querySelector('.feedback-card').appendChild(thankYouMessage);
+});
+</script>
+
+</body>
+</html>

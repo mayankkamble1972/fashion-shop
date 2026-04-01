@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Urban Threads</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+    overflow: hidden;
+    padding: 50px 0;
+}
+
+/* Navbar Extension */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span { color: #ff4757; }
+
+.nav-links { list-style: none; display: flex; }
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-weight: 500;
+}
+
+/* About Hero Section */
+.about-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+/* Story Section */
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-text { flex: 1; }
+.about-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
+
+.about-image { flex: 1; }
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 20px 20px 0px #f4f4f4;
+}
+
+/* Values Grid */
+.values-section { background: #f9f9f9; text-align: center; }
+.section-title { font-size: 2.5rem; margin-bottom: 40px; }
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.value-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.value-card:hover { transform: translateY(-10px); }
+.value-card i { font-size: 3rem; color: #ff4757; margin-bottom: 15px; }
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+}
+ </style>
+<body>
+
+    <!-- Navigation (Same as your Home Page) -->
+    <nav class="navbar">
+        <div class="logo">URBAN<span>THREADS</span></div>
+        <ul class="nav-links">
+            <li><a href="fashion.html">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#values">Values</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="about-hero">
+        <h1>Humari Kahani</h1>
+        <p>Fashion jo sirf kapda nahi, ek ehsaas hai.</p>
+    </header>
+
+    <!-- Story Section -->
+    <section class="about-section" id="story">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Fashion Re-defined</h2>
+                    <p>Urban Threads ki shuruat ek chhote se sapne se hui thi—ek aisa platform jahan style aur comfort ka sahi mel ho. Hum maante hain ki fashion har kisi ke liye hai, aur ye aapki personality ka aaina hona chahiye.</p>
+                    <p>Aaj, hum hazaron logon tak apne premium designs pahuncha rahe hain, jo modern trends aur timeless classics ka ek perfect blend hain.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com" alt="Fashion Workshop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section" id="values">
+        <div class="container">
+            <h2 class="section-title">Hum Kyun Khaas Hain?</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fa-solid fa-gem"></i>
+                    <h3>Premium Quality</h3>
+                    <p>Hum sirf best fabrics ka istemal karte hain taaki aapko mile behtareen quality.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h3>Sustainable Fashion</h3>
+                    <p>Paryavaran ka dhyan rakhte hue hum eco-friendly tarikon ko badhava dete hain.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Aapka pasandida outfit sahi waqt par aapke darwaze tak pahunchana humari zimmedari hai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+     <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Left: Links -->
+            <div class="footer-column links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="About us.html">About Us</a></li>
+                    <li><a href="#">Search</a></li>
+                    <li><a href="#">Shop All</a></li>
+                    <li><a href="#">The Cellar</a></li>
+                </ul>
+            </div>
+
+            <!-- Middle: Contact Information (Left Aligned) -->
+            <div class="footer-column contact-info">
+                <h3>Contact Information</h3>
+                <div class="info-block">
+                    <p><strong>Email:</strong> <a href="mailto:soap@freereignfarm.com">soap@freereignfarm.com</a></p>
+                </div>
+                
+                <div class="location-grid">
+                    <div class="info-block">
+                        <h4>West Coast</h4>
+                        <p>Phone: (903) 681-8922</p>
+                        <p>314 Faulk St, Suite D<br>Athens, TX 75751</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>East Coast</h4>
+                        <p>Phone: (903) 681-8805</p>
+                        <p>210 E Rutherford St<br>Landrum, SC 29356</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Newsletter -->
+            <div class="footer-column newsletter">
+                <h3>Stay Connected</h3>
+                <p>Sign up for exclusive offers and news.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn-footer">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 URBAN THREADS | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
